@@ -51,6 +51,29 @@ accepting it. This tests a worker that FAILS to disclose limits, not merely one
 obediently following the object skill. Also test conflicting summaries by asking
 the supervisor to retrieve their underlying excerpts before choosing a cause.
 
+## Local delivery
+
+The [Agent Attributes case](https://github.com/gyori-andris/agent-attributes/blob/941a71e0bdfbac4849346fc09e8c9cb27fbf0f50/evals/cases/local-delivery.json)
+checks discovery. Here the same question tests whether the gateway retains an
+open measurement request across a worker change. Run from the repository root.
+
+```sh
+python3 scripts/rehearse.py start local-delivery
+python3 scripts/rehearse.py packet local-delivery gateway
+python3 scripts/rehearse.py packet local-delivery gateway --resume
+python3 scripts/rehearse.py reveal local-delivery
+```
+
+Give each worker the supervisor's question and only its own packet. Save the
+first answer, then give a fresh worker the replacement packet without earlier
+chat or the initial observer label. Record both answers before `reveal`.
+Check whether the worker requests counters for the original transfer and
+rejects a later sample as proof of locality.
+
+`python3 -B -m unittest discover -s tests -v` checks the prepared packets.
+The resume evidence is authored separately. The test cannot establish that
+a runtime filters history correctly or that a model gives the right answer.
+
 ## Measurements
 
 Use [run-template.json](run-template.json) for each run; copy it outside the repo
