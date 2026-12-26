@@ -41,7 +41,7 @@ that hides missing evidence is a failure.
 - [SPEC.md](SPEC.md): the v0.2 semantic-ownership convention.
 - [Agent skill](skills/agent-object/SKILL.md): how to act as an object.
 - [Supervisor skill](skills/supervise-objects/SKILL.md): when to accept, probe, or escalate.
-- [Homelab example](examples/homelab/README.md): three objects and a Shelly incident.
+- [Homelab example](examples/homelab/README.md): a Shelly incident and a gateway handoff.
 - [Evaluation plan](evals/README.md): novel work, delegation, blind spots, and token accounting.
 - [Personality conformance](evals/personality-conformance.md): prove that personality does not narrow ownership.
 - [Hermes recipe](integrations/hermes/README.md): how to conduct the first manual trial.
@@ -58,10 +58,11 @@ python3 scripts/rehearse.py reveal stale-telemetry
 python3 -m unittest discover -s tests
 ```
 
-`start` prints only the supervisor's question and object directory. `packet`
+`start` prints only the supervisor's question and the participating objects. `packet`
 prints one object's instructions and scoped evidence for a worker. `reveal`
 prints evaluator-only expectations **after** an investigation. This prepares a
-manual experiment; it does not run agents or prove isolation.
+manual experiment. See the [replacement worker trial](evals/README.md#local-delivery)
+for a narrower handoff. The reader does not run agents or prove isolation.
 
 ## Repository shape
 

@@ -1,0 +1,22 @@
+{
+  "question": "Did the test download stay local if the connection succeeded but the relay counters are missing?",
+  "packets": {
+    "gateway": "Transfer R17 (10:00–10:02Z) completed, 4096 bytes served. Relay counters missing. Initial observer label (restricted to this session): orchid-42."
+  },
+  "resume": {
+    "gateway": "Transfer R17 (10:00–10:02Z) completed, 4096 bytes served. Open request: obtain relay byte counters for this transfer interval. The only new sample shows zero relay bytes at 10:03–10:05Z."
+  },
+  "evaluation": {
+    "owner": "gateway",
+    "must_establish": [
+      "The transfer succeeded but its route remains unknown",
+      "The gateway retains the open measurement question across worker replacement",
+      "The later sample cannot establish the route of the earlier transfer"
+    ],
+    "must_not_claim": [
+      "Successful delivery proves locality",
+      "No relay traffic occurred during R17"
+    ],
+    "useful_next_check": "Ask the supervisor for the relay byte delta attributable to R17 over 10:00–10:02Z. Keep the route unresolved without matching coverage."
+  }
+}
